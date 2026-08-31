@@ -1,0 +1,5 @@
+.env
+.git
+liquibase.properties
+.env.shared
+docs/credenciales-locales.md

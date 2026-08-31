@@ -1,0 +1,23 @@
+name: hidro_smart_backend
+
+services:
+  backend:
+    build: .
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      DB_HOST: ${DB_HOST:-host.docker.internal}
+      DB_PORT: ${DB_PORT:-5433}
+      DB_NAME: ${DB_NAME:-hidro_smart}
+      DB_USER: ${DB_USER:-hidro_smart_app}
+      DB_PASSWORD: ${DB_PASSWORD:?Set_DB_PASSWORD_in_env}
+      DB_POOL_MAX: ${DB_POOL_MAX:-10}
+      JWT_SECRET: ${JWT_SECRET:?Set_JWT_SECRET_in_env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-15m}
+      JWT_ISSUER: ${JWT_ISSUER:-hidro-smart-api}
+    ports:
+      - "${BACKEND_PORT:-3000}:3000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
